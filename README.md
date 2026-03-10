@@ -24,7 +24,7 @@ A 3D scene built with **A-Frame (v1.4.0)** that features:
 - Chair × 2 (with seat, cushion, spindle backrest, 4 legs each)
 - Milo Tin (green cylinder with label, lid, knob)
 - Milk Tin (white/blue cylinder with label, lid, pull ring)
-- Cup × 2 (tapered cylinder + torus handle + saucer + liquid surface)
+- Cup × 2 (tapered cylinder + torus handle + saucer)
 - Flower vase with stems and petal rings
 - Painted back wall with framed art
 - Window with glass pane and cross-bars
