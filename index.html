@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PracticalQuiz2</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+</head>
+<body>
+
+<!--
+  COORDINATE SYSTEM (keep this in mind for everything):
+  ======================================================
+  Camera is at Z=5, looking toward Z=0 (negative Z direction).
+  Table centre is at X=0, Z=0.
+  Table surface top = Y=1.0  (box centre Y=0.95, height=0.1 → top = 0.95+0.05 = 1.0)
+  Items ON table:  Y_centre = 1.0 + (item_height / 2)
+  Table spans:     X from -1.1 to +1.1,  Z from -0.6 to +0.6
+  Chair LEFT:  X = -1.9  (clearly left of table, not overlapping)
+  Chair RIGHT: X = +1.9  (clearly right of table)
+  All chairs face the table (backrest on the OUTSIDE, away from table).
+-->
+
+<a-scene>
+
+  <!-- SKY -->
+  <a-sky color="#d0e8f5"></a-sky>
+
+  <!-- LIGHTING -->
+  <a-light type="ambient"     color="#ffffff" intensity="0.8"></a-light>
+  <a-light type="directional" color="#ffffff" intensity="0.9" position="2 6 4"></a-light>
+
+  <!-- =============================================
+       FLOOR
+       A flat plane at Y=0
+  ============================================= -->
+  <a-box position="0 -0.05 0" width="12" height="0.1" depth="12" color="#c8a87a"></a-box>
+
+  <!-- =============================================
+       BACK WALL  (Z = -4)
+  ============================================= -->
+  <a-box position="0 2.5 -4" width="12" height="5" depth="0.2" color="#f2e4d0"></a-box>
+
+  <!-- LEFT WALL -->
+  <a-box position="-6 2.5 0" width="0.2" height="5" depth="12" color="#ede0cc"></a-box>
+
+  <!-- RIGHT WALL -->
+  <a-box position="6 2.5 0"  width="0.2" height="5" depth="12" color="#ede0cc"></a-box>
+
+  <!-- CEILING -->
+  <a-box position="0 5 0" width="12" height="0.2" depth="12" color="#f8f4ee"></a-box>
+
+  <!-- =============================================
+       CEILING LIGHT  (hangs from ceiling at Y=5)
+       Cord: from Y=5 down to Y=4.5
+       Bulb: sphere at Y=4.4
+  ============================================= -->
+  <!-- Cord -->
+  <a-cylinder position="0 4.7 0" radius="0.02" height="0.6" color="#888888"></a-cylinder>
+  <!-- Shade -->
+  <a-cylinder position="0 4.3 0" radius-bottom="0.4" radius-top="0.15"
+              height="0.3" color="#f0c030" open-ended="true" side="double"></a-cylinder>
+  <!-- Bulb -->
+  <a-sphere position="0 4.35 0" radius="0.1" color="#fffacd"
+            material="emissive:#ffee88; emissiveIntensity:1"></a-sphere>
+
+  <!-- =============================================
+       WINDOW on back wall  (Z=-3.9, centred at X=2)
+  ============================================= -->
+  <!-- Outer frame (dark wood) -->
+  <a-box position="2 2.8 -3.9" width="1.8" height="2.0" depth="0.15" color="#8B6914"></a-box>
+  <!-- Glass -->
+  <a-box position="2 2.8 -3.84" width="1.6" height="1.8" depth="0.06"
+         color="#b3e5fc" opacity="0.5"></a-box>
+  <!-- Horizontal bar -->
+  <a-box position="2 2.8 -3.82" width="1.6" height="0.06" depth="0.05" color="#8B6914"></a-box>
+  <!-- Vertical bar -->
+  <a-box position="2 2.8 -3.82" width="0.06" height="1.8" depth="0.05" color="#8B6914"></a-box>
+
+  <!-- =============================================
+       PICTURE FRAME on back wall  (X=-2)
+  ============================================= -->
+  <a-box position="-2 3.0 -3.9" width="1.4" height="1.0" depth="0.1" color="#6b4226"></a-box>
+  <!-- Canvas -->
+  <a-box position="-2 3.0 -3.84" width="1.2" height="0.8" depth="0.06" color="#87ceeb"></a-box>
+  <!-- Painted hills -->
+  <a-sphere position="-2.2 2.85 -3.80" radius="0.22" color="#4a8f5c"></a-sphere>
+  <a-sphere position="-1.8 2.85 -3.80" radius="0.18" color="#3a7a48"></a-sphere>
+  <!-- Sun -->
+  <a-sphere position="-1.6 3.2 -3.80" radius="0.10" color="#ffd740"></a-sphere>
+
+  <!-- =============================================
+       POTTED PLANT  (corner: X=-4.5, Z=-3)
+  ============================================= -->
+  <!-- Pot -->
+  <a-cylinder position="-4.5 0.3 -3" radius-bottom="0.2" radius-top="0.25"
+              height="0.6" color="#c0522a"></a-cylinder>
+  <!-- Soil -->
+  <a-cylinder position="-4.5 0.62 -3" radius="0.24" height="0.04" color="#3a2a1a"></a-cylinder>
+  <!-- Main stem -->
+  <a-cylinder position="-4.5 1.1 -3" radius="0.02" height="1.0" color="#2d5a1b"></a-cylinder>
+  <!-- Leaves -->
+  <a-sphere position="-4.2 1.4 -2.8" radius="0.20" color="#3a8a20" scale="1.5 0.5 1.0"></a-sphere>
+  <a-sphere position="-4.8 1.5 -3.2" radius="0.18" color="#2e7a18" scale="1.4 0.5 1.0"></a-sphere>
+  <a-sphere position="-4.5 1.7 -2.9" radius="0.16" color="#48a028" scale="1.3 0.5 1.0"></a-sphere>
+
+  <!-- =============================================
+       RUG  (under table, Y just above floor)
+  ============================================= -->
+  <a-box position="0 0.01 0" width="4.0" height="0.02" depth="3.0" color="#8b1a1a"></a-box>
+  <a-box position="0 0.02 0" width="3.6" height="0.02" depth="2.6" color="#b02020"></a-box>
+  <a-box position="0 0.03 0" width="3.2" height="0.02" depth="2.2" color="#f0dbb0"></a-box>
+
+  <!-- =============================================
+       TABLE
+       Centre: X=0, Y=0.95, Z=0
+       Size:   width=2.2, height=0.1, depth=1.2
+       Top surface Y = 0.95 + 0.05 = 1.00
+       Table spans X: -1.1 to +1.1
+       Table spans Z: -0.6 to +0.6
+  ============================================= -->
+
+  <!-- TABLETOP (brown wood) -->
+  <a-box position="0 0.95 0" width="2.2" height="0.10" depth="1.2" color="#8B5E3C"></a-box>
+
+  <!-- TABLE LEGS  (4 cylinders, height=0.9 → centre Y=0.45, bottom Y=0) -->
+  <!-- Front-left -->
+  <a-cylinder position="-0.95 0.45  0.50" radius="0.07" height="0.9" color="#6B3E26"></a-cylinder>
+  <!-- Front-right -->
+  <a-cylinder position=" 0.95 0.45  0.50" radius="0.07" height="0.9" color="#6B3E26"></a-cylinder>
+  <!-- Back-left -->
+  <a-cylinder position="-0.95 0.45 -0.50" radius="0.07" height="0.9" color="#6B3E26"></a-cylinder>
+  <!-- Back-right -->
+  <a-cylinder position=" 0.95 0.45 -0.50" radius="0.07" height="0.9" color="#6B3E26"></a-cylinder>
+
+  <!-- =============================================
+       ITEMS ON THE TABLE
+       Table top Y = 1.00
+       Item Y_centre = 1.00 + (item_height / 2)
+  ============================================= -->
+
+  <!-- - - - - - - - - - - - - - - - - -
+       MILO TIN
+       height = 0.5
+       Y_centre = 1.00 + 0.25 = 1.25
+       Position: left side, Z=0 (centre depth)
+  - - - - - - - - - - - - - - - - - -->
+  <!-- Body -->
+  <a-cylinder position="-0.50 1.25 0" radius="0.10" height="0.5" color="#1B5E20"></a-cylinder>
+  <!-- Green label band -->
+  <a-cylinder position="-0.50 1.22 0" radius="0.102" height="0.22"
+              color="#2E7D32" open-ended="true"></a-cylinder>
+  <!-- White stripe -->
+  <a-cylinder position="-0.50 1.28 0" radius="0.103" height="0.03"
+              color="#C8E6C9" open-ended="true"></a-cylinder>
+  <!-- Lid -->
+  <a-cylinder position="-0.50 1.52 0" radius="0.105" height="0.04" color="#145014"></a-cylinder>
+  <!-- Lid knob -->
+  <a-sphere   position="-0.50 1.55 0" radius="0.03" color="#0a3d0a"></a-sphere>
+
+  <!-- - - - - - - - - - - - - - - - - -
+       MILK TIN
+       height = 0.46
+       Y_centre = 1.00 + 0.23 = 1.23
+       Position: right side, Z=0
+  - - - - - - - - - - - - - - - - - -->
+  <!-- Body -->
+  <a-cylinder position="0.50 1.23 0" radius="0.09" height="0.46" color="#FAFAFA"></a-cylinder>
+  <!-- Blue label -->
+  <a-cylinder position="0.50 1.20 0" radius="0.092" height="0.20"
+              color="#1565C0" open-ended="true"></a-cylinder>
+  <!-- White stripe on label -->
+  <a-cylinder position="0.50 1.25 0" radius="0.093" height="0.025"
+              color="#FFFFFF" open-ended="true"></a-cylinder>
+  <!-- Lid -->
+  <a-cylinder position="0.50 1.49 0" radius="0.095" height="0.04" color="#BBDEFB"></a-cylinder>
+  <!-- Pull ring on lid -->
+  <a-torus    position="0.50 1.515 0" radius="0.038" radius-tubular="0.008" color="#90A4AE"></a-torus>
+
+  <!-- - - - - - - - - - - - - - - - - -
+       CUP 1  (orange/red — front left)
+       Saucer: height=0.03, Y_centre = 1.00 + 0.015 = 1.015
+       Cup:    height=0.20, Y_centre = 1.00 + 0.03  + 0.10 = 1.13
+       Position: X=-0.50, Z=0.30  (front-left area of table, clearly visible)
+  - - - - - - - - - - - - - - - - - -->
+  <!-- Saucer plate -->
+  <a-cylinder position="-0.50 1.015 0.30" radius="0.13" height="0.03" color="#FFCCBC"></a-cylinder>
+  <!-- Cup body -->
+  <a-cylinder position="-0.50 1.13  0.30" radius="0.08" height="0.20" color="#E64A19"></a-cylinder>
+  <!-- Cup top rim -->
+  <a-torus    position="-0.50 1.23  0.30" radius="0.08" radius-tubular="0.010" color="#BF360C"></a-torus>
+  <!-- Cup handle (torus rotated so it sticks out to the right on X-axis) -->
+  <a-torus    position="-0.36 1.13  0.30" radius="0.055" radius-tubular="0.014"
+              rotation="0 90 0" color="#BF360C"></a-torus>
+  <!-- Drink surface (dark coffee) -->
+  <a-cylinder position="-0.50 1.215 0.30" radius="0.072" height="0.01" color="#3E2000"></a-cylinder>
+
+  <!-- - - - - - - - - - - - - - - - - -
+       CUP 2  (teal/green — front right)
+       Same Y maths as Cup 1
+       Position: X=+0.50, Z=0.30  (front-right area of table)
+  - - - - - - - - - - - - - - - - - -->
+  <!-- Saucer plate -->
+  <a-cylinder position=" 0.50 1.015 0.30" radius="0.13" height="0.03" color="#B2DFDB"></a-cylinder>
+  <!-- Cup body -->
+  <a-cylinder position=" 0.50 1.13  0.30" radius="0.08" height="0.20" color="#00695C"></a-cylinder>
+  <!-- Cup top rim -->
+  <a-torus    position=" 0.50 1.23  0.30" radius="0.08" radius-tubular="0.010" color="#004D40"></a-torus>
+  <!-- Cup handle (sticks out to the right) -->
+  <a-torus    position=" 0.64 1.13  0.30" radius="0.055" radius-tubular="0.014"
+              rotation="0 90 0" color="#004D40"></a-torus>
+  <!-- Drink surface (amber tea) -->
+  <a-cylinder position=" 0.50 1.215 0.30" radius="0.072" height="0.01" color="#BF7000"></a-cylinder>
+
+  <!-- - - - - - - - - - - - - - - - - -
+       SMALL VASE  (centre of table)
+       height=0.25, Y_centre = 1.00 + 0.125 = 1.125
+  - - - - - - - - - - - - - - - - - -->
+  <a-cylinder position="0 1.125 0" radius="0.05" height="0.25" color="#2979FF"></a-cylinder>
+  <!-- Flower stems -->
+  <a-cylinder position="0    1.40 0" radius="0.006" height="0.30" color="#388E3C"></a-cylinder>
+  <a-cylinder position="-0.04 1.38 0" radius="0.005" height="0.26" rotation="0 0 10" color="#388E3C"></a-cylinder>
+  <a-cylinder position=" 0.04 1.38 0" radius="0.005" height="0.26" rotation="0 0 -10" color="#388E3C"></a-cylinder>
+  <!-- Flower heads -->
+  <a-sphere position="0    1.56 0"    radius="0.045" color="#E91E63"></a-sphere>
+  <a-sphere position="-0.07 1.52 0"  radius="0.038" color="#FF5722"></a-sphere>
+  <a-sphere position=" 0.07 1.52 0"  radius="0.038" color="#FF9800"></a-sphere>
+
+  <!-- =============================================
+       CHAIR 1  —  LEFT SIDE  (X = -1.9)
+       Seat at Y=0.50 (box centre), height=0.08 → top = 0.54
+       Backrest faces AWAY from table (toward -X), so it's on the LEFT side of seat
+       Backrest post at Z=0 (same as table centre Z)
+       Seat: width along Z=0.55, depth along X=0.55
+  ============================================= -->
+
+  <!-- Seat -->
+  <a-box position="-1.90 0.50 0" width="0.55" height="0.08" depth="0.55" color="#D2691E"></a-box>
+  <!-- Cushion on seat -->
+  <a-box position="-1.90 0.56 0" width="0.48" height="0.06" depth="0.48" color="#8B1A1A"></a-box>
+
+  <!-- Backrest: posts on the BACK of the chair (away from table = more negative X) -->
+  <!-- Left post (Z = +0.22) -->
+  <a-cylinder position="-2.16 0.90 0.22" radius="0.04" height="0.80" color="#A0522D"></a-cylinder>
+  <!-- Right post (Z = -0.22) -->
+  <a-cylinder position="-2.16 0.90 -0.22" radius="0.04" height="0.80" color="#A0522D"></a-cylinder>
+  <!-- Top rail across posts -->
+  <a-box position="-2.16 1.22 0" width="0.06" height="0.07" depth="0.52" color="#D2691E"></a-box>
+  <!-- Mid rail -->
+  <a-box position="-2.16 0.96 0" width="0.06" height="0.06" depth="0.52" color="#D2691E"></a-box>
+  <!-- Bottom rail -->
+  <a-box position="-2.16 0.72 0" width="0.06" height="0.05" depth="0.52" color="#D2691E"></a-box>
+
+  <!-- 4 legs -->
+  <!-- Front-left  (closer to table, toward +X, toward camera +Z) -->
+  <a-cylinder position="-1.66 0.25  0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+  <!-- Front-right -->
+  <a-cylinder position="-1.66 0.25 -0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+  <!-- Back-left   (away from table -X) -->
+  <a-cylinder position="-2.14 0.25  0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+  <!-- Back-right -->
+  <a-cylinder position="-2.14 0.25 -0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+
+  <!-- =============================================
+       CHAIR 2  —  RIGHT SIDE  (X = +1.9)
+       Mirror of Chair 1 on +X side
+       Backrest faces AWAY from table (toward +X)
+  ============================================= -->
+
+  <!-- Seat -->
+  <a-box position="1.90 0.50 0" width="0.55" height="0.08" depth="0.55" color="#D2691E"></a-box>
+  <!-- Cushion -->
+  <a-box position="1.90 0.56 0" width="0.48" height="0.06" depth="0.48" color="#8B1A1A"></a-box>
+
+  <!-- Backrest posts (on the +X side = AWAY from table) -->
+  <a-cylinder position="2.16 0.90  0.22" radius="0.04" height="0.80" color="#A0522D"></a-cylinder>
+  <a-cylinder position="2.16 0.90 -0.22" radius="0.04" height="0.80" color="#A0522D"></a-cylinder>
+  <!-- Top rail -->
+  <a-box position="2.16 1.22 0" width="0.06" height="0.07" depth="0.52" color="#D2691E"></a-box>
+  <!-- Mid rail -->
+  <a-box position="2.16 0.96 0" width="0.06" height="0.06" depth="0.52" color="#D2691E"></a-box>
+  <!-- Bottom rail -->
+  <a-box position="2.16 0.72 0" width="0.06" height="0.05" depth="0.52" color="#D2691E"></a-box>
+
+  <!-- 4 legs -->
+  <a-cylinder position="1.66 0.25  0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+  <a-cylinder position="1.66 0.25 -0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+  <a-cylinder position="2.14 0.25  0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+  <a-cylinder position="2.14 0.25 -0.22" radius="0.04" height="0.50" color="#8B4513"></a-cylinder>
+
+  <!-- =============================================
+       CAMERA
+       Standing at Z=4, looking toward Z=0 (the table).
+       Eye level Y=1.6.
+  ============================================= -->
+  <a-entity position="0 1.6 4">
+    <a-camera look-controls wasd-controls fov="70"></a-camera>
+  </a-entity>
+
+</a-scene>
+</body>
+</html>
